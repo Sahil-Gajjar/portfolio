@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* Colour sets. Pick one with `theme` in src/data/site.ts. */
+:root,
+[data-theme="yellow"] {
+  --c-bg: #ffffff;
+  --c-surface: #f5f6fb;
+  --c-line: #dfe1ea;
+  --c-text: #22222b;
+  --c-muted: #50505c;
+  --c-accent: #855600;
+  --c-mark: #22222b;
+  --c-brand: #fdc435;
+  --c-brand-hover: #f5b414;
+}
+[data-theme="plum"] {
+  color-scheme: dark;
+  --c-bg: #140e17;
+  --c-surface: #1f1624;
+  --c-line: #3b2c42;
+  --c-text: #faf5ec;
+  --c-muted: #bfb1c1;
+  --c-accent: #e3c9a0;
+  --c-mark: #e3c9a0;
+  --c-brand: #7a2e7e;
+  --c-brand-hover: #8f3a93;
+}
+[data-theme="navy"] {
+  color-scheme: dark;
+  --c-bg: #0a1220;
+  --c-surface: #121d30;
+  --c-line: #26364f;
+  --c-text: #f1f6fc;
+  --c-muted: #a9b8cc;
+  --c-accent: #8fd0f5;
+  --c-mark: #8fd0f5;
+  --c-brand: #1f5f99;
+  --c-brand-hover: #2870b2;
+}
+
+@theme {
+  --color-sand: #e3c9a0;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-mark: var(--c-mark);
+  --color-brand: var(--c-brand);
+  --color-brand-hover: var(--c-brand-hover);
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-sans: var(--font-hanken), sans-serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--c-bg);
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-bg font-sans text-text antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--c-brand); color: var(--c-text); }
+}
+
+@utility wrap {
+  width: 100%;
+  /* Left and right space: 10% on computers, less on phones and tablets */
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) { padding-inline: 5%; }
+  @media (min-width: 64rem) { padding-inline: 10%; }
+}
+@utility section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+/* Section whose photo stands on the bottom line */
+@utility section-open {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+@utility heading {
+  font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Entrance animations. Only opacity and transform, so they stay smooth on phones. */
+.reveal {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth);
+}
+.reveal[data-seen] { opacity: 1; transform: none; }
+.enter { animation: enter 0.9s var(--ease-smooth) backwards; }
+.rise { animation: rise 1s var(--ease-smooth) backwards; }
+.photo-in { animation: photo-in 1.3s var(--ease-smooth) 0.2s backwards; }
+/* Plum project card */
+.card-brand {
+  --c-muted: color-mix(in srgb, var(--c-text) 90%, var(--c-brand));
+  background: var(--c-brand);
+}
+/* Sandstone project card with dark text */
+.card-sand {
+  --c-text: #1c1320;
+  --c-muted: #4a3a45;
+  --c-mark: #6b2470;
+  background: var(--color-sand);
+  color: var(--c-text);
+}
+
+/* Soft light behind cut-out photos, so dark hair and clothes stay visible */
+.backlight { position: relative; }
+.backlight::before {
+  content: "";
+  position: absolute;
+  inset: -12% -22% 0;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sand) 42%, transparent), color-mix(in srgb, var(--color-sand) 16%, transparent) 55%, transparent);
+}
+@keyframes enter { from { opacity: 0; transform: translateY(2rem); } }
+@keyframes rise { from { transform: translateY(115%); } }
+@keyframes photo-in { from { opacity: 0; transform: translateY(3.5rem) scale(0.96); } }
+
+/* Data moving through the architecture diagram */
+.wire { position: relative; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
+.wire::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  left: -3px;
+  top: 0;
+  animation: travel-y 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (min-width: 64rem) {
+  .wire::after { left: 0; top: -3px; animation-name: travel-x; }
+}
+@keyframes travel-y { 0% { top: 0; opacity: 0 } 20%, 80% { opacity: 1 } 100% { top: calc(100% - 7px); opacity: 0 } }
+@keyframes travel-x { 0% { left: 0; opacity: 0 } 20%, 80% { opacity: 1 } 100% { left: calc(100% - 7px); opacity: 0 } }
+
+dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+dialog[open] { animation: pop 0.35s var(--ease-smooth); }
+@keyframes pop { from { opacity: 0; transform: scale(0.96) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
