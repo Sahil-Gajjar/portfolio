@@ -162,7 +162,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "sbi-portal",
+    slug: "bank-portal",
     name: "Bank Portal",
     period: "Oct 2026 – Present",
     tagline: "One internal dashboard to create, track and manage loan applications.",
