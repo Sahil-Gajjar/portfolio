@@ -1,8 +1,10 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Architecture } from "@/components/Architecture";
+import { ProjectLinks } from "@/components/ProjectLinks";
 import { Reveal, RisingText } from "@/components/Reveal";
 import { TagList } from "@/components/ui";
 import { projects } from "@/data/site";
@@ -38,6 +40,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-6 max-w-[42rem] text-[clamp(1.25rem,2.4vw,1.6rem)] leading-snug text-muted">{project.tagline}</p>
           <p className="mt-6 text-accent">{project.period}</p>
           <div className="mt-4"><TagList items={project.stack} label="Technologies used" /></div>
+          <ProjectLinks project={project} className="mt-8" />
         </Reveal>
       </header>
 
@@ -63,9 +66,19 @@ export default async function ProjectPage({ params }: Props) {
         </Reveal>
       </section>
 
+      {project.screenshots && (
+        <section aria-label="Screenshots" className="wrap grid gap-6 pb-20 lg:grid-cols-2 lg:pb-28">
+          {project.screenshots.map((shot, i) => (
+            <Reveal key={shot.src} delay={i * 0.12}>
+              <Image src={shot.src} alt={shot.alt} width={1600} height={1000} className="h-auto w-full rounded-xl border border-line" />
+            </Reveal>
+          ))}
+        </section>
+      )}
+
       <section className="section border-t border-line">
         <div className="wrap">
-          <Reveal><h2 className="heading">How an application moves</h2></Reveal>
+          <Reveal><h2 className="heading">{project.flowTitle ?? "How an application moves"}</h2></Reveal>
           <ol className="mt-12 flex flex-col gap-8 lg:flex-row">
             {project.flow.map((step, i) => (
               <li key={step.title} className="flex-1">

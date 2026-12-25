@@ -109,6 +109,12 @@ export type Project = {
     note: string;
   };
   contributions: { title: string; text: string }[];
+  /** Optional, for projects that anyone can open. */
+  links?: { live: string; code: string };
+  /** Optional screenshots. The card shows the first one instead of the steps. */
+  screenshots?: { src: string; alt: string }[];
+  /** Optional heading for the steps on the case study page. */
+  flowTitle?: string;
 };
 
 export const projects: Project[] = [
@@ -157,7 +163,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sbi-portal",
-    name: "SBI Portal",
+    name: "Bank Portal",
     period: "Oct 2026 – Present",
     tagline: "One internal dashboard to create, track and manage loan applications.",
     summary:
@@ -192,6 +198,54 @@ export const projects: Project[] = [
       { title: "Secure access", text: "Added JWT authentication and role-based access for 2 user roles." },
       { title: "Integration", text: "Connected the portal with CredoVerify to share loan data." },
       { title: "Debugging", text: "Resolve issues across the frontend, backend and database." },
+    ],
+  },
+  {
+    slug: "ask-my-resume",
+    name: "Ask My Resume",
+    period: "Personal project, Dec 2026",
+    tagline: "Upload a resume, ask it questions and match it with a job.",
+    summary:
+      "An open-source AI app that answers questions using only what a resume says, and shows which job requirements it proves.",
+    card: "brand",
+    stack: ["Next.js", "React.js", "TypeScript", "Node.js", "Gemini API", "Tailwind CSS", "Vercel"],
+    links: { live: "https://ask-my-resume-sahil.vercel.app/", code: "https://github.com/Sahil-Gajjar/ask-my-resume" },
+    screenshots: [
+      { src: "/projects/ask-my-resume-match.webp", alt: "Ask My Resume comparing a sample resume with a job: 5 of 8 requirements found, each with a quote from the resume" },
+      { src: "/projects/ask-my-resume-home.webp", alt: "Ask My Resume home page with an upload box and an example chat" },
+    ],
+    facts: [
+      { value: "Open source", label: "MIT License, code on GitHub" },
+      { value: "No login", label: "and the app doesn’t save resumes" },
+      { value: "3", label: "AI models with automatic switching" },
+    ],
+    problem:
+      "Reading a resume takes time, and general AI chatbots can invent skills or experience that the resume never mentions.",
+    solution:
+      "Ask My Resume answers only from the uploaded PDF and says so when something isn’t there. It can also compare the resume with a job description, and the server checks every quote before showing it as proof.",
+    flowTitle: "How it works",
+    flow: [
+      { title: "Upload", text: "A resume PDF is read on the server and not saved." },
+      { title: "Ask", text: "Questions are answered only from the resume." },
+      { title: "Match", text: "A job description is compared with the resume." },
+      { title: "Check", text: "Each quote must really be in the resume." },
+    ],
+    architecture: {
+      client: { title: "React.js", text: "Upload, chat and job match screens" },
+      api: { title: "Next.js API routes", text: "Node.js endpoints that keep the API key private, limit requests and check the AI’s quotes" },
+      services: [
+        { title: "Gemini API", text: "Answers and job comparison" },
+        { title: "unpdf", text: "Reads text from the PDF" },
+      ],
+      note: "There is no database, because resumes are never stored.",
+    },
+    contributions: [
+      { title: "Honest answers", text: "Set strict rules so the AI says when the resume doesn’t mention something." },
+      { title: "Checked proof", text: "Every quote is compared with the resume text, so invented proof is never shown." },
+      { title: "Model switching", text: "When one AI model reaches its free limit or is busy, the next one takes over." },
+      { title: "Hidden instructions", text: "Text inside a resume is treated as information, so it can’t give the AI orders." },
+      { title: "Clear errors", text: "Scanned, locked, damaged and oversized files each get a helpful message." },
+      { title: "Deployment", text: "Deployed on Vercel, with the code open on GitHub." },
     ],
   },
 ];
