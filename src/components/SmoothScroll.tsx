@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { LazyMotion, domAnimation } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
@@ -52,5 +53,6 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, [pathname]);
 
-  return children;
+  // LazyMotion makes the m.* elements (photo, Experience line, progress bar) move.
+  return <LazyMotion features={domAnimation} strict>{children}</LazyMotion>;
 }

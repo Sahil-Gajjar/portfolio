@@ -30,7 +30,7 @@ export function CountUp({ value }: { value: number }) {
   }, [inView, reduced, value, final]);
 
   return (
-    <span className="tabular-nums">
+    <span>
       <span className="sr-only">{final}</span>
       <span ref={ref} aria-hidden="true">{final}</span>
     </span>

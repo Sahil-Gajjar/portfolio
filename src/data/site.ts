@@ -34,10 +34,11 @@ export const nav = [
   { label: "Achievements", href: "/#achievements" },
 ];
 
+/** Numbers in the band under the top photo. */
 export const impact = [
-  { value: 45000, label: "loan applications processed on CredoVerify" },
-  { value: 3000, label: "agencies using it across India" },
-  { value: 300, label: "platform users" },
+  { value: 2, label: "Years of experience", detail: "MERN stack and AWS" },
+  { value: 3, label: "Projects worked on", detail: "Banking, loans and AI" },
+  { value: 5, label: "Events and certificates", detail: "Including Odoo Hackathon" },
 ];
 
 export const about = [
@@ -99,6 +100,8 @@ export type Project = {
   card: "brand" | "sand";
   stack: string[];
   facts: { value: string; label: string }[];
+  /** Optional numbers that count up on the home page card. */
+  stats?: { value: number; label: string }[];
   problem: string;
   solution: string;
   flow: { title: string; text: string }[];
@@ -127,6 +130,11 @@ export const projects: Project[] = [
       "A full-stack platform where agencies check and validate loan applications before they reach the bank. I designed its architecture from scratch.",
     card: "brand",
     stack: ["React.js", "Node.js", "Express.js", "MongoDB", "AWS EC2", "AWS S3", "AWS Lambda", "AWS SNS"],
+    stats: [
+      { value: 45000, label: "loan applications processed" },
+      { value: 3000, label: "agencies across India" },
+      { value: 300, label: "platform users" },
+    ],
     facts: [
       { value: "45,000+", label: "loan applications processed" },
       { value: "3,000+", label: "agencies across India" },

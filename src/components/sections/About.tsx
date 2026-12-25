@@ -7,10 +7,10 @@ export function About() {
     <section id="about" className="section-open wrap grid items-end gap-10 md:grid-cols-[1fr_1.4fr] lg:gap-20">
       <Reveal className="max-md:order-last">
         <Figure
-          src="/images/sahil-about.webp"
-          alt="Sahil Gajjar in a dark suit and tie, smiling"
-          width={844}
-          height={880}
+          src="/images/sahil-about-pink.webp"
+          alt="Sahil Gajjar in a light pink shirt with arms folded, smiling"
+          width={640}
+          height={720}
           className="max-w-[20rem] md:max-w-[34rem]"
         />
       </Reveal>

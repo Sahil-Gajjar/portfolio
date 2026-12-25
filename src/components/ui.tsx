@@ -18,10 +18,10 @@ export function ButtonLink({ href, variant = "solid", download, children }: Butt
   );
 }
 
-/** Underlined text link with a comfortable touch area. */
+/** Text link with a comfortable touch area. The underline appears on hover. */
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} className="inline-flex min-h-11 items-center gap-2.5 break-all text-accent underline decoration-accent/40 underline-offset-8 transition-colors hover:decoration-accent">
+    <a href={href} className="inline-flex min-h-11 items-center gap-2.5 break-all leading-none text-accent underline decoration-transparent underline-offset-8 transition-colors hover:decoration-accent">
       {children}
     </a>
   );

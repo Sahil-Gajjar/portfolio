@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { CountUp } from "@/components/motion";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { Reveal } from "@/components/Reveal";
 import { TagList } from "@/components/ui";
@@ -17,6 +18,16 @@ function ProjectCard({ project }: { project: Project }) {
         </h3>
         <p className="mt-2 text-muted">{project.period}</p>
         <p className="mb-6 mt-5 max-w-[36rem] text-lg">{project.summary}</p>
+        {project.stats && (
+          <dl className="mb-8 grid max-w-[36rem] grid-cols-1 gap-5 min-[480px]:grid-cols-3">
+            {project.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 leading-snug text-muted">{stat.label}</dt>
+                <dd className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold leading-none text-mark"><CountUp value={stat.value} /></dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <TagList items={project.stack} label={`${project.name} technologies`} />
         {/* Above the card link, so these open their own pages. */}
         <ProjectLinks project={project} className="relative z-10 mt-8 w-fit" />

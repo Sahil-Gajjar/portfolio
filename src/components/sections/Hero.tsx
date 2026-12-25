@@ -16,14 +16,14 @@ export function Hero() {
         <Reveal onLoad delay={0.35}>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted lg:text-xl">{site.intro}</p>
         </Reveal>
-        <Reveal onLoad delay={0.5}>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Reveal onLoad delay={0.5} className="mt-8 sm:w-fit">
+          <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
             <ButtonLink href="/contact/">Contact me</ButtonLink>
             <ButtonLink href={site.resume} variant="outline" download>
               <Download size={18} aria-hidden="true" /> Download resume
             </ButtonLink>
           </div>
-          <div className="mt-4 flex gap-7">
+          <div className="mt-4 flex justify-center gap-8">
             <TextLink href={site.github}><GitHubIcon aria-hidden="true" /> GitHub</TextLink>
             <TextLink href={site.linkedin}><LinkedInIcon aria-hidden="true" /> LinkedIn</TextLink>
           </div>
