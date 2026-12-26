@@ -115,41 +115,41 @@ export function CredoVerify() {
 
         <div data-lane className="credo-lane relative mt-8 flex flex-col gap-8 lg:mt-[clamp(1.25rem,4svh,3rem)]">
           <div data-carrier aria-hidden="true" className="relative z-10 lg:absolute lg:left-[calc(75%+0.9375rem)] lg:w-[calc(25%+0.3125rem)]">
-          <div
-            data-card
-            className="card-sand relative flex h-[21rem] w-full max-w-[26rem] flex-col justify-between overflow-hidden rounded-xl p-5 pb-[3.25rem] text-[0.95rem] leading-[1.4] shadow-[0_30px_50px_-20px_rgb(0_0_0/0.55)] lg:h-[var(--card-h)] lg:w-[calc(100%-1.25rem)] lg:max-w-none"
-          >
-            <p className="flex items-baseline justify-between gap-2">
-              <span className="font-display text-xl font-semibold tracking-tight">{credoSample.title}</span>
-              <span className="text-sm text-muted">{credoSample.id}</span>
-            </p>
-            <div className="grid gap-1.5">
-              {credoSample.fields.map((field) => (
-                <p key={field.label} className="flex justify-between gap-3">
-                  <span className="text-muted">{field.label}</span>
-                  <span className="relative font-medium">
-                    <span data-value className="block">{field.value}</span>
-                    <span data-blank className="absolute inset-x-0 inset-y-1.5 origin-right scale-x-0 rounded bg-text/15" style={{ scale: "none", transform: "scaleX(0)" }} />
-                  </span>
-                </p>
-              ))}
-            </div>
-            <div className="grid gap-1.5 border-t border-text/20 pt-3">
-              {credoSample.checks.map((check) => (
-                <p key={check} className="flex items-center gap-2.5"><Tick /> {check}</p>
-              ))}
-            </div>
-            <span
-              data-stamp
-              className="absolute bottom-[4.4rem] right-3 rounded-md border-[3px] border-mark bg-sand/80 px-2.5 py-0.5 font-display text-xl font-bold text-mark"
-              style={{ transform: "rotate(-9deg)" }}
+            <div
+              data-card
+              className="card-sand relative flex h-[21rem] w-full max-w-[26rem] flex-col justify-between overflow-hidden rounded-xl p-5 pb-[3.25rem] text-[0.95rem] leading-[1.4] shadow-[0_30px_50px_-20px_rgb(0_0_0/0.55)] lg:h-[var(--card-h)] lg:w-[calc(100%-1.25rem)] lg:max-w-none"
             >
-              Verified
-            </span>
-            <p data-received className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-center gap-2 bg-mark font-medium text-white">
-              <Landmark size={18} /> Received by the bank
-            </p>
-          </div>
+              <p className="flex items-baseline justify-between gap-2">
+                <span className="font-display text-xl font-semibold tracking-tight">{credoSample.title}</span>
+                <span className="text-sm text-muted">{credoSample.id}</span>
+              </p>
+              <div className="grid gap-1.5">
+                {credoSample.fields.map((field) => (
+                  <p key={field.label} className="flex justify-between gap-3">
+                    <span className="text-muted">{field.label}</span>
+                    <span className="relative font-medium">
+                      <span data-value className="block">{field.value}</span>
+                      <span data-blank className="absolute inset-x-0 inset-y-1.5 origin-right scale-x-0 rounded bg-text/15" style={{ scale: "none", transform: "scaleX(0)" }} />
+                    </span>
+                  </p>
+                ))}
+              </div>
+              <div className="grid gap-1.5 border-t border-text/20 pt-3">
+                {credoSample.checks.map((check) => (
+                  <p key={check} className="flex items-center gap-2.5"><Tick /> {check}</p>
+                ))}
+              </div>
+              <span
+                data-stamp
+                className="absolute bottom-[4.4rem] right-3 rounded-md border-[3px] border-mark bg-sand/80 px-2.5 py-0.5 font-display text-xl font-bold text-mark"
+                style={{ transform: "rotate(-9deg)" }}
+              >
+                Verified
+              </span>
+              <p data-received className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-center gap-2 bg-mark font-medium text-white">
+                <Landmark size={18} /> Received by the bank
+              </p>
+            </div>
           </div>
 
           <ol className="grid lg:grid-cols-4 lg:gap-5">

@@ -34,7 +34,6 @@ export function CopyEmail() {
     <div>
       <button
         type="button"
-        aria-label={`Copy email address ${site.email}`}
         onClick={copy}
         className="group flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 text-left font-display text-[clamp(1.3rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] active:opacity-80"
       >

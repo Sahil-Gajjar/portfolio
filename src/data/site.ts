@@ -103,7 +103,7 @@ export type Project = {
   card: "brand" | "sand";
   stack: string[];
   facts: { value: string; label: string }[];
-  /** Optional numbers that count up on the home page card. */
+  /** Optional numbers for the strip under the hero. */
   stats?: { value: number; label: string }[];
   problem: string;
   solution: string;
