@@ -2,38 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { duration, ease, media, scrub } from "@/lib/motion";
-
-/** Counts up when seen. The final number is in the HTML for search engines. */
-export function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const final = `${value.toLocaleString("en-US")}+`;
-
-  useGSAP(() => {
-    const node = ref.current!;
-    gsap.matchMedia().add(media.motion, () => {
-      const count = { n: 0 };
-      gsap.to(count, {
-        n: value,
-        duration: duration.count,
-        scrollTrigger: { trigger: node, start: "top 90%", once: true },
-        onUpdate: () => {
-          node.textContent = `${Math.round(count.n).toLocaleString("en-US")}+`;
-        },
-      });
-      return () => {
-        node.textContent = final;
-      };
-    });
-  }, { dependencies: [value, final], revertOnUpdate: true });
-
-  return (
-    <span>
-      <span className="sr-only">{final}</span>
-      <span ref={ref} aria-hidden="true">{final}</span>
-    </span>
-  );
-}
+import { ease, media, scrub } from "@/lib/motion";
 
 /** Vertical line that draws itself as the visitor scrolls the list. */
 export function DrawnList({ children }: { children: ReactNode }) {

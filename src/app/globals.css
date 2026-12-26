@@ -146,6 +146,7 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
 }
 @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
   html[data-motion] .credo-track { height: 400svh; }
+  html[data-motion] .stack-card { position: sticky; top: 5.5rem; height: clamp(33rem, calc(100svh - 8rem), 44rem); }
   html[data-motion] .credo-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 }
 .credo-dot { background: var(--color-sand); }

@@ -7,7 +7,7 @@ import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Impact } from "@/components/sections/Impact";
-import { Projects } from "@/components/sections/Projects";
+import { ProjectStack } from "@/components/sections/ProjectStack";
 import { Skills } from "@/components/sections/Skills";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,7 +27,7 @@ export default function Home() {
       <div id="projects" className="-scroll-mt-24">
         <h2 className="sr-only">Projects</h2>
         <CredoVerify />
-        <Projects />
+        <ProjectStack />
       </div>
       <About />
       <Experience />

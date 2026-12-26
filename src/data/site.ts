@@ -274,6 +274,14 @@ export const credoSample = {
   note: "Illustration with sample data. This is not a real application or a screenshot.",
 };
 
+/** Made-up records for the Bank Portal illustration. */
+export const syncSample = {
+  from: "Bank Portal",
+  to: "CredoVerify",
+  rows: ["Sample loan 1", "Sample loan 2", "Sample loan 3"],
+  note: "Illustration with sample data: loan records created in the portal are shared with CredoVerify.",
+};
+
 export const certificates = [
   {
     title: "Odoo Hackathon 2026",
