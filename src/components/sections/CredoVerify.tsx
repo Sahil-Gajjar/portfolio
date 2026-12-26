@@ -44,14 +44,17 @@ function buildScene(root: HTMLElement, pinned: boolean) {
   // Applies the starting state at once, also to staggered items that begin later.
   const now = { immediateRender: true };
 
-  // Each label appears once the card has moved clear of it.
+  const label = (index: number, at: string) => tl.fromTo(q(`[data-trace="${index}"]`), { opacity: 0 }, { opacity: 1, duration: 0.3, ...now }, at);
+
   const travel = (to: number) => {
     if (wide) {
       tl.fromTo(q("[data-carrier]"), { xPercent: ((to - 4) * 100) / 3 }, { xPercent: ((to - 3) * 100) / 3, duration: 0.9, immediateRender: to === 1 }, ">")
         .to(card, { y: -12, rotation: 1.2, duration: 0.45, yoyo: true, repeat: 1 }, "<");
     }
-    tl.fromTo(q(`[data-fill="${to - 1}"]`), { [wide ? "scaleX" : "scaleY"]: 0 }, { [wide ? "scaleX" : "scaleY"]: 1, duration: 0.9, ease: ease.scroll, ...now }, wide ? "<" : ">")
-      .fromTo(q(`[data-trace="${to - 1}"]`), { opacity: 0 }, { opacity: 1, duration: 0.3, ...now }, wide ? "<0.9" : "<0.45");
+    tl.fromTo(q(`[data-fill="${to - 1}"]`), { [wide ? "scaleX" : "scaleY"]: 0 }, { [wide ? "scaleX" : "scaleY"]: 1, duration: 0.9, ease: ease.scroll, ...now }, wide ? "<" : ">");
+    // The labels are only on wide screens. The card's first stop is over them, so "Received" waits until it moves on.
+    if (wide && to === 2) label(0, "<0.5");
+    if (wide && to > 1) label(to - 1, to === 2 ? "<0.4" : "<0.9");
   };
 
   // Application: the fields fill in.
@@ -129,11 +132,11 @@ export function CredoVerify() {
             {/* Phones and tablets: the application, then the steps. Wide screens: the steps above the lane it travels in. */}
             <div data-lane className="credo-lane flex flex-col gap-8 xl:flex-col-reverse xl:gap-6">
               <div aria-hidden="true" className="relative rounded-xl xl:h-[var(--card-h)] xl:border xl:border-dashed xl:border-text/35">
-                <div className="absolute inset-y-0 left-2.5 hidden flex-col justify-center gap-6 xl:flex 2xl:left-4">
+                <div className="absolute inset-y-0 left-6 hidden flex-col justify-center gap-6 xl:flex">
                   {credoSample.traces.map((trace, i) => {
                     const Icon = icons[i];
                     return (
-                      <span key={trace} data-trace={i} className="flex items-center gap-1.5 text-[0.9rem] font-medium"><Icon size={18} strokeWidth={1.7} /> {trace}</span>
+                      <span key={trace} data-trace={i} className="flex items-center gap-2.5 font-medium"><Icon size={22} strokeWidth={1.7} /> {trace}</span>
                     );
                   })}
                 </div>

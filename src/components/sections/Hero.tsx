@@ -90,14 +90,15 @@ export function Hero() {
           <p className="font-display text-[1.7rem] font-semibold leading-[1.12] tracking-[-0.02em] xl:text-[2.1rem]">{site.role}</p>
           <p className="mt-4 text-lg leading-relaxed text-muted">{site.intro}</p>
         </div>
-        <div className="hero-text flex flex-col items-start [animation-delay:0.85s]">
-          <div className="flex w-full flex-col gap-3 sm:w-auto whitespace-nowrap sm:flex-row md:flex-col xl:flex-row">
+        {/* Equal columns: both buttons are as wide as the longer one, and each link is centred in its own half. */}
+        <div className="hero-text w-full whitespace-nowrap [animation-delay:0.85s] sm:w-fit">
+          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
             <ButtonLink href="/contact/">Contact me</ButtonLink>
             <ButtonLink href={site.resume} variant="outline" download>
               <Download size={18} aria-hidden="true" /> Download resume
             </ButtonLink>
           </div>
-          <div className="mt-3 flex gap-8">
+          <div className="mt-3 grid grid-cols-2 justify-items-center gap-3">
             <TextLink href={site.github}><GitHubIcon aria-hidden="true" /> GitHub</TextLink>
             <TextLink href={site.linkedin}><LinkedInIcon aria-hidden="true" /> LinkedIn</TextLink>
           </div>
