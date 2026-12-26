@@ -112,7 +112,19 @@ html.lenis, html.lenis body { height: auto; }
 html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2rem); }
 .enter { animation: enter 0.9s var(--ease-smooth) backwards; }
 .rise { animation: rise 1s var(--ease-smooth) backwards; }
-.photo-in { animation: photo-in 1.3s var(--ease-smooth) 0.2s backwards; }
+
+/* Hero intro, 1.35s in total. The portrait only moves and is never transparent,
+   so the browser counts it as painted straight away. */
+.hero-letter { animation: hero-letter 0.8s var(--ease-smooth) backwards; }
+.hero-portrait { animation: hero-portrait 1s var(--ease-smooth) 0.1s backwards; }
+.hero-text { animation: hero-text 0.5s ease-out 0.7s backwards; }
+.hero-glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-brand) 55%, transparent), color-mix(in srgb, var(--c-brand) 18%, transparent) 55%, transparent);
+}
+@keyframes hero-letter { from { transform: translateY(105%); } }
+@keyframes hero-portrait { from { transform: translateY(16%); } }
+@keyframes hero-text { from { opacity: 0; transform: translateY(0.75rem); } }
+
 /* Plum project card */
 .card-brand {
   --c-muted: color-mix(in srgb, var(--c-text) 90%, var(--c-brand));
@@ -137,7 +149,6 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
 }
 @keyframes enter { from { opacity: 0; transform: translateY(2rem); } }
 @keyframes rise { from { transform: translateY(115%); } }
-@keyframes photo-in { from { opacity: 0; transform: translateY(3.5rem) scale(0.96); } }
 
 /* Data moving through the architecture diagram */
 .wire { position: relative; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }

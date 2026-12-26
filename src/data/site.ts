@@ -12,7 +12,7 @@ export const site = {
   name: "Sahil Gajjar",
   role: "Full Stack Developer (MERN)",
   intro:
-    "Full Stack Developer (MERN) in Surat, India, with 2+ years of experience in React, Node.js, MongoDB and AWS. Open to new opportunities.",
+    "Based in Surat, India, with 2+ years of experience in React, Node.js, MongoDB and AWS. Open to new opportunities.",
   location: "Surat, Gujarat, India",
   description:
     "Sahil Gajjar is a Full Stack MERN Developer in Surat, India, with 2+ years of experience in React, Node.js, MongoDB and AWS.",
