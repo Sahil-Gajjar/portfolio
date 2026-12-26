@@ -134,13 +134,16 @@ html.lenis, html.lenis body { height: auto; }
 
 /* CredoVerify scene. The height is reserved here, before any script runs. */
 .credo-track {
-  --card-h: clamp(17.5rem, 43svh, 25rem);
-  background: color-mix(in srgb, var(--c-brand) 58%, var(--c-bg));
+  --card-h: clamp(19rem, 42svh, 25rem);
+  --card-w: clamp(16rem, 19.5vw, 21rem);
+}
+.credo-card { background: color-mix(in srgb, var(--c-brand) 58%, var(--c-bg)); }
+@media (min-width: 80rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  html[data-motion] .credo-track { height: 400svh; }
+  html[data-motion] .credo-stage { position: sticky; top: 0; height: 100svh; }
 }
 @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
-  html[data-motion] .credo-track { height: 400svh; }
   html[data-motion] .stack-card { position: sticky; top: 5.5rem; height: clamp(33rem, calc(100svh - 8rem), 44rem); }
-  html[data-motion] .credo-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 }
 .credo-dot { background: var(--color-sand); }
 .credo-step, .credo-dot { transition: opacity 0.35s, background-color 0.35s; }

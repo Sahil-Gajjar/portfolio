@@ -6,7 +6,6 @@ import { CredoVerify } from "@/components/sections/CredoVerify";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { Impact } from "@/components/sections/Impact";
 import { ProjectStack } from "@/components/sections/ProjectStack";
 import { Skills } from "@/components/sections/Skills";
 import { site } from "@/data/site";
@@ -22,7 +21,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Impact />
       {/* The negative margin cancels scroll-padding, so the nav link lands where the scene starts. */}
       <div id="projects" className="-scroll-mt-24">
         <h2 className="sr-only">Projects</h2>

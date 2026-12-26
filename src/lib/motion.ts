@@ -23,9 +23,11 @@ export const media = {
   motion: motionOk,
   desktop: `${motionOk} and (min-width: 64rem)`,
   mobile: `${motionOk} and (max-width: 63.99rem)`,
-  /** Room to hold the CredoVerify scene in place. Same condition as .credo-track in globals.css. */
+  /** Room to hold the CredoVerify card in place. Same condition as .credo-track in globals.css. */
+  scenePinned: `${motionOk} and (min-width: 80rem) and (min-height: 40rem)`,
+  sceneFree: `${motionOk} and (max-width: 79.99rem), ${motionOk} and (max-height: 39.99rem)`,
+  /** Room for the stacking project cards. Same condition as .stack-card in globals.css. */
   pinned: `${motionOk} and (min-width: 64rem) and (min-height: 40rem)`,
-  unpinned: `${motionOk} and (max-width: 63.99rem), ${motionOk} and (max-height: 39.99rem)`,
   /** Desktop with a real mouse or trackpad: smooth scroll and pointer effects. */
   pointer: `${motionOk} and (min-width: 64rem) and (hover: hover) and (pointer: fine)`,
 } as const;

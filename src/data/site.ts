@@ -103,7 +103,7 @@ export type Project = {
   card: "brand" | "sand";
   stack: string[];
   facts: { value: string; label: string }[];
-  /** Optional numbers for the strip under the hero. */
+  /** Optional numbers for the home page card. */
   stats?: { value: number; label: string }[];
   problem: string;
   solution: string;
@@ -131,7 +131,7 @@ export const projects: Project[] = [
   {
     slug: "credoverify",
     name: "CredoVerify",
-    period: "Nov 2024 – Present",
+    period: "Company project, Nov 2024 – Present",
     tagline: "Loan verification, moved from manual checks to one digital workflow.",
     summary:
       "A full-stack platform where agencies check and validate loan applications before they reach the bank. I designed its architecture from scratch.",
