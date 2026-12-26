@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, type FocusEvent, type ReactNode } from "react";
 import { BrowserFrame } from "@/components/BrowserFrame";
 import { ProjectLinks } from "@/components/ProjectLinks";
+import { ProjectTitle } from "@/components/ProjectTitle";
 import { SyncDemo } from "@/components/SyncDemo";
 import { TagList } from "@/components/ui";
 import { projects, type Project } from "@/data/site";
@@ -21,7 +22,7 @@ function Card({ project, children }: { project: Project; children: ReactNode }) 
       <div>
         <h3 className="text-[clamp(2.25rem,4.4vw,4.25rem)] font-bold leading-none tracking-[-0.03em]">
           {/* The link covers the whole card. */}
-          <Link href={`/projects/${project.slug}/`} className="after:absolute after:inset-0 after:rounded-3xl">{project.name}</Link>
+          <Link href={`/projects/${project.slug}/`} className="after:absolute after:inset-0 after:rounded-3xl"><ProjectTitle project={project} /></Link>
         </h3>
         <p className="mt-3 text-muted">{project.period}</p>
         <p className="mb-6 mt-5 max-w-[36rem] text-lg">{project.summary}</p>

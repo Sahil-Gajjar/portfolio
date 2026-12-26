@@ -91,6 +91,9 @@ export const experience = [
   },
 ];
 
+/** Where a screenshot appears on the case study page. */
+export type ScreenshotSlot = "overview" | "flow" | "architecture";
+
 export type Project = {
   slug: string;
   name: string;
@@ -114,8 +117,12 @@ export type Project = {
   contributions: { title: string; text: string }[];
   /** Optional, for projects that anyone can open. */
   links?: { live: string; code: string };
-  /** Optional screenshots. The card shows the first one instead of the steps. */
-  screenshots?: { src: string; alt: string }[];
+  /**
+   * Real screenshots only. Put the file in public/projects and add it here, for example
+   * { src: "/projects/credoverify-list.webp", alt: "What it shows", slot: "flow" }.
+   * The space stays hidden while there are none. Without a slot it appears after the solution.
+   */
+  screenshots?: { src: string; alt: string; slot?: ScreenshotSlot }[];
   /** Optional heading for the steps on the case study page. */
   flowTitle?: string;
 };
@@ -140,6 +147,7 @@ export const projects: Project[] = [
       { value: "3,000+", label: "agencies across India" },
       { value: "5", label: "user roles with separate access" },
     ],
+    screenshots: [],
     problem:
       "Loan applications were verified through a manual process before being sent to banks.",
     solution:
@@ -182,6 +190,7 @@ export const projects: Project[] = [
       { value: "2", label: "user roles with separate access" },
       { value: "Full stack", label: "frontend, backend APIs and database" },
     ],
+    screenshots: [],
     problem:
       "Loan applications had to be created, tracked and managed in one internal place, and stay connected to the verification platform.",
     solution:

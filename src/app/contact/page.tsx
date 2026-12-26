@@ -2,7 +2,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
-import { Reveal, RisingText } from "@/components/Reveal";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -23,11 +22,11 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <div className="wrap grid gap-14 pb-20 pt-28 md:grid-cols-2 lg:gap-24 lg:pt-40">
-      <div>
-        <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold"><RisingText text="Contact Sahil" /></h1>
-        <Reveal onLoad delay={0.15}>
-          <p className="mt-6 max-w-[32rem] text-lg text-muted">Send a message about a job or a project, or reach me directly.</p>
+    <div className="px-5 pb-20 pt-28 md:px-[4vw] lg:pb-28 lg:pt-32">
+      <h1 className="text-[clamp(3.25rem,13vw,13.5rem)] font-bold leading-[0.88] tracking-[-0.05em]">Contact Sahil</h1>
+      <div className="hero-text mt-10 grid gap-14 [animation-delay:0.15s] md:grid-cols-2 lg:mt-16 lg:gap-24">
+        <div>
+          <p className="max-w-[32rem] text-xl leading-snug lg:text-2xl">Send a message about a job or a project, or reach me directly.</p>
           <dl className="mt-10">
             {details.map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="relative border-t border-line py-4 pl-10">
@@ -35,13 +34,13 @@ export default function ContactPage() {
                   <Icon size={22} aria-hidden="true" className="absolute left-0 top-5 text-accent" />
                   {label}
                 </dt>
-                <dd className="break-words text-lg">{href ? <a href={href} className="inline-flex min-h-11 items-center break-all transition-colors hover:text-accent">{value}</a> : value}</dd>
+                <dd className="break-words text-lg">{href ? <a href={href} className="inline-flex min-h-11 items-center break-all underline decoration-transparent underline-offset-8 transition-colors duration-300 hover:text-accent hover:decoration-accent active:text-accent">{value}</a> : value}</dd>
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
+        <ContactForm />
       </div>
-      <Reveal onLoad delay={0.25}><ContactForm /></Reveal>
     </div>
   );
 }

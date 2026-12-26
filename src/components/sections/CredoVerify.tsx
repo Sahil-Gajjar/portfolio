@@ -3,6 +3,7 @@
 import { ArrowRight, BadgeCheck, FileText, Landmark, ListChecks } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
+import { ProjectTitle } from "@/components/ProjectTitle";
 import { credoSample, projects } from "@/data/site";
 import { gsap } from "@/lib/gsap";
 import { ease, scrub } from "@/lib/motion";
@@ -101,7 +102,7 @@ export function CredoVerify() {
     <section ref={ref} aria-labelledby="credo-title" className="credo-track card-brand">
       <div className="credo-stage flex flex-col justify-center px-5 py-16 md:px-[4vw] lg:pb-6 lg:pt-[4.75rem]">
         <div className="grid gap-4 lg:grid-cols-[1fr_minmax(0,34rem)_auto] lg:items-end lg:gap-12">
-          <h3 id="credo-title" className="text-[clamp(2.75rem,min(6vw,9svh),5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]">{credo.name}</h3>
+          <h3 id="credo-title" className="text-[clamp(2.75rem,min(6vw,9svh),5.5rem)] font-bold leading-[0.95] tracking-[-0.035em]"><ProjectTitle project={credo} /></h3>
           <p className="text-lg leading-snug text-muted">{credo.summary}</p>
           <Link
             href={`/projects/${credo.slug}/`}

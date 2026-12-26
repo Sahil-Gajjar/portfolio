@@ -75,7 +75,7 @@ export function Certificates() {
 
   return (
     <div>
-      <div className="grid gap-12 lg:grid-cols-[1.75fr_1fr] lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,44rem)_1fr] lg:gap-16 xl:gap-24">
         <div>
           {thumbnail(feature)}
           <h3 className="mt-5 text-3xl font-semibold">{feature.title}</h3>

@@ -84,10 +84,9 @@
 
 @utility wrap {
   width: 100%;
-  /* Left and right space: 10% on computers, less on phones and tablets */
+  /* Left and right space, the same for every section */
   padding-inline: 1.25rem;
-  @media (min-width: 40rem) { padding-inline: 5%; }
-  @media (min-width: 64rem) { padding-inline: 10%; }
+  @media (min-width: 48rem) { padding-inline: 4vw; }
 }
 @utility section {
   padding-block: clamp(4rem, 8vw, 7rem);
@@ -106,12 +105,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
 
-/* Entrance animations. Only opacity and transform, so they stay smooth on phones. */
-.reveal { transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth); }
-/* Hidden only while JavaScript is running and motion is allowed (see motionGate). */
-html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2rem); }
-.enter { animation: enter 0.9s var(--ease-smooth) backwards; }
-.rise { animation: rise 1s var(--ease-smooth) backwards; }
 
 /* Hero intro, 1.35s in total. The portrait only moves and is never transparent,
    so the browser counts it as painted straight away. */
@@ -189,27 +182,10 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
   inset: -12% -22% 0;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sand) 42%, transparent), color-mix(in srgb, var(--color-sand) 16%, transparent) 55%, transparent);
 }
-@keyframes enter { from { opacity: 0; transform: translateY(2rem); } }
-@keyframes rise { from { transform: translateY(115%); } }
-
-/* Data moving through the architecture diagram */
-.wire { position: relative; background: color-mix(in srgb, var(--c-muted) 55%, var(--c-bg)); }
-.wire::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--c-accent);
-  left: -3px;
-  top: 0;
-  animation: travel-y 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@media (min-width: 64rem) {
-  .wire::after { left: 0; top: -3px; animation-name: travel-x; }
-}
-@keyframes travel-y { 0% { top: 0; opacity: 0 } 20%, 80% { opacity: 1 } 100% { top: calc(100% - 7px); opacity: 0 } }
-@keyframes travel-x { 0% { left: 0; opacity: 0 } 20%, 80% { opacity: 1 } 100% { left: calc(100% - 7px); opacity: 0 } }
+/* A project title moving between its card and its page */
+::view-transition { pointer-events: none; }
+::view-transition-group(.title-morph) { animation-duration: 0.55s; animation-timing-function: var(--ease-smooth); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
 
 dialog::backdrop { background: rgb(0 0 0 / 0.8); }
 dialog[open]::backdrop { animation: pop 0.35s ease-out; }
@@ -217,5 +193,5 @@ dialog[open]::backdrop { animation: pop 0.35s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-  html[data-motion] .reveal:not([data-seen]) { opacity: 1; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

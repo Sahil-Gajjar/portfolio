@@ -78,7 +78,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-medium transition-colors duration-300 hover:bg-brand-hover disabled:opacity-60"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-medium transition-[background-color,transform] duration-300 hover:bg-brand-hover active:scale-[0.97] disabled:opacity-60"
       >
         Send message <Send size={18} aria-hidden="true" />
       </button>

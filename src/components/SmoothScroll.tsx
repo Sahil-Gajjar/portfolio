@@ -74,21 +74,6 @@ export function SmoothScroll() {
     lenis?.resize();
     lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
     ScrollTrigger.refresh();
-
-    // Start each .reveal animation when it first enters the screen.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-seen", "");
-          observer.unobserve(entry.target);
-        }
-      },
-      // The large top margin also reveals anything skipped by a fast scroll.
-      { rootMargin: "100000px 0px -10% 0px" },
-    );
-    document.querySelectorAll(".reveal:not([data-seen])").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
   }, [pathname]);
 
   return null;
