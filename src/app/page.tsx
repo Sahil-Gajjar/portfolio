@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { About } from "@/components/sections/About";
 import { Achievements } from "@/components/sections/Achievements";
 import { ContactBanner } from "@/components/sections/ContactBanner";
+import { CredoVerify } from "@/components/sections/CredoVerify";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
@@ -22,8 +23,13 @@ export default function Home() {
     <>
       <Hero />
       <Impact />
+      {/* The negative margin cancels scroll-padding, so the nav link lands where the scene starts. */}
+      <div id="projects" className="-scroll-mt-24">
+        <h2 className="sr-only">Projects</h2>
+        <CredoVerify />
+        <Projects />
+      </div>
       <About />
-      <Projects />
       <Experience />
       <Skills />
       <Achievements />

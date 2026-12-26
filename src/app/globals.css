@@ -139,6 +139,28 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
   color: var(--c-text);
 }
 
+/* CredoVerify scene. The height is reserved here, before any script runs. */
+.credo-track {
+  --card-h: clamp(17.5rem, 43svh, 25rem);
+  background: color-mix(in srgb, var(--c-brand) 58%, var(--c-bg));
+}
+@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  html[data-motion] .credo-track { height: 400svh; }
+  html[data-motion] .credo-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+}
+.credo-dot { background: var(--color-sand); }
+.credo-step, .credo-dot { transition: opacity 0.35s, background-color 0.35s; }
+.credo-lane[data-step] .credo-step { opacity: 0.62; }
+.credo-lane[data-step] .credo-dot { background: transparent; }
+.credo-lane[data-step="0"] li:nth-child(1) .credo-step,
+.credo-lane[data-step="1"] li:nth-child(2) .credo-step,
+.credo-lane[data-step="2"] li:nth-child(3) .credo-step,
+.credo-lane[data-step="3"] li:nth-child(4) .credo-step { opacity: 1; }
+.credo-lane[data-step="0"] li:nth-child(-n + 1) .credo-dot,
+.credo-lane[data-step="1"] li:nth-child(-n + 2) .credo-dot,
+.credo-lane[data-step="2"] li:nth-child(-n + 3) .credo-dot,
+.credo-lane[data-step="3"] .credo-dot { background: var(--color-sand); }
+
 /* Soft light behind cut-out photos, so dark hair and clothes stay visible */
 .backlight { position: relative; }
 .backlight::before {

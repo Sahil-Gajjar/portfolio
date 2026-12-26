@@ -27,14 +27,14 @@ export const site = {
 };
 
 export const nav = [
-  { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
   { label: "Skills", href: "/#skills" },
   { label: "Achievements", href: "/#achievements" },
 ];
 
-/** Numbers in the band under the top photo. */
+/** Career numbers in the About section. */
 export const impact = [
   { value: 2, label: "Years of experience", detail: "MERN stack and AWS" },
   { value: 3, label: "Projects worked on", detail: "Banking, loans and AI" },
@@ -257,6 +257,22 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Made-up data for the CredoVerify illustration. Nothing here comes from the real platform. */
+export const credoSample = {
+  title: "Loan application",
+  id: "Sample",
+  fields: [
+    { label: "Applicant", value: "Sample Person" },
+    { label: "Loan type", value: "Home loan" },
+    { label: "Amount", value: "₹12,34,567" },
+    { label: "Documents", value: "3 files" },
+  ],
+  checks: ["Applicant details", "Loan details", "Documents"],
+  /** What stays behind at each stop after the application moves on. */
+  traces: ["Received", "Checked", "Validated"],
+  note: "Illustration with sample data. This is not a real application or a screenshot.",
+};
 
 export const certificates = [
   {

@@ -68,11 +68,11 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="section border-t border-line">
+    <section className="section border-t border-line">
       <div className="wrap">
-        <Reveal><h2 className="heading">Featured projects</h2></Reveal>
+        <Reveal><h2 className="heading">More projects</h2></Reveal>
         <div className="mt-10 grid gap-6">
-          {projects.map((project) => (
+          {projects.slice(1).map((project) => (
             <Reveal key={project.slug}><ProjectCard project={project} /></Reveal>
           ))}
         </div>

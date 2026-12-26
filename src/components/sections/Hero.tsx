@@ -50,7 +50,7 @@ export function Hero() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} className="relative isolate overflow-clip pt-20 md:pt-24 lg:flex lg:h-[clamp(35rem,calc(100svh-8.5rem),64rem)] lg:flex-col lg:pt-20">
+    <section ref={ref} className="relative isolate overflow-clip pt-20 md:pt-24 lg:flex lg:h-[clamp(35rem,calc(100svh-10rem),64rem)] lg:flex-col lg:pt-20">
       <h1 className="relative z-10 font-bold">
         <span className="sr-only">{site.name}</span>
         <span
