@@ -17,7 +17,7 @@ function Card({ project, children }: { project: Project; children: ReactNode }) 
   return (
     <article
       data-panel
-      className={`group relative grid h-full origin-top gap-10 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-14 lg:p-12 xl:p-16 ${project.card === "sand" ? "card-sand" : "card-brand"}`}
+      className={`group relative grid h-full origin-top grid-cols-1 gap-10 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-14 lg:p-12 xl:p-16 ${project.card === "sand" ? "card-sand" : "card-brand"}`}
     >
       <div>
         <h3 className="text-[clamp(2.25rem,4.4vw,4.25rem)] font-bold leading-none tracking-[-0.03em]">
@@ -66,9 +66,10 @@ export function ProjectStack() {
     if (second.getBoundingClientRect().top < window.innerHeight * 0.6 && top < 0) window.scrollBy(0, top);
   };
 
+  // The top padding matches the gap between the cards (from xl, CredoVerify adds the other half).
   return (
-    <section ref={ref} aria-label="More projects" onFocus={onFocus} className="px-5 py-16 md:px-[4vw] lg:py-28">
-      <div className="grid gap-6 lg:gap-10">
+    <section ref={ref} aria-label="More projects" onFocus={onFocus} className="px-5 pb-16 pt-6 md:px-[4vw] lg:pb-28 lg:pt-10 xl:pt-5">
+      <div className="grid grid-cols-1 gap-6 lg:gap-10">
         <div className="stack-card"><Card project={bank}><SyncDemo /></Card></div>
         <div className="stack-card">
           <Card project={resume}>

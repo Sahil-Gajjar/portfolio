@@ -10,6 +10,8 @@ import { media } from "@/lib/motion";
 export function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
+  /** Wheel movement is ignored until this time, while a new page opens. */
+  const holdUntil = useRef(0);
 
   useGSAP(() => {
     gsap.matchMedia().add(media.pointer, () => {
@@ -19,7 +21,14 @@ export function SmoothScroll() {
       // Loaded on demand, so phones never download it.
       import("lenis").then(({ default: Lenis }) => {
         if (cancelled) return;
-        const lenis = new Lenis({ lerp: 0.1 });
+        const lenis = new Lenis({
+          lerp: 0.1,
+          virtualScroll: ({ event }) => {
+            if (event.type !== "wheel" || performance.now() > holdUntil.current) return true;
+            if (event.cancelable) event.preventDefault();
+            return false;
+          },
+        });
         lenisRef.current = lenis;
 
         // One clock for both: Lenis moves the page, then ScrollTrigger reads it.
@@ -28,12 +37,24 @@ export function SmoothScroll() {
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
+        // Ends a glide at once, or it would carry on into the next page and pull it down.
+        const settle = () => {
+          lenis.stop();
+          lenis.start();
+        };
+
         const onClick = (event: MouseEvent) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
-          const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href*='#']");
-          if (!link || link.dataset.native !== undefined) return;
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const link = (event.target as Element).closest?.<HTMLAnchorElement>("a[href]");
+          if (!link || link.target === "_blank" || link.hasAttribute("download") || link.dataset.native !== undefined) return;
           const url = new URL(link.href);
-          if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+          if (url.origin !== location.origin) return;
+          if (url.pathname !== location.pathname) {
+            settle();
+            holdUntil.current = performance.now() + 1000;
+            return;
+          }
+          if (!url.hash) return;
           const target = document.getElementById(url.hash.slice(1));
           if (!target) return;
           event.preventDefault();
@@ -43,9 +64,11 @@ export function SmoothScroll() {
           target.focus({ preventScroll: true });
         };
         window.addEventListener("click", onClick, true);
+        window.addEventListener("popstate", settle);
 
         stop = () => {
           window.removeEventListener("click", onClick, true);
+          window.removeEventListener("popstate", settle);
           gsap.ticker.remove(tick);
           gsap.ticker.lagSmoothing(500, 33);
           lenis.destroy();
@@ -72,6 +95,8 @@ export function SmoothScroll() {
     // Then drop any scroll that was still in progress.
     const lenis = lenisRef.current;
     lenis?.resize();
+    // The last movement of a wheel or trackpad can arrive after the page has changed.
+    if (holdUntil.current) holdUntil.current = performance.now() + 350;
     lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
     ScrollTrigger.refresh();
   }, [pathname]);
