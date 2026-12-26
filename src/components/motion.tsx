@@ -1,33 +1,31 @@
 "use client";
 
-import { animate, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
-import * as m from "motion/react-m";
-import { useEffect, useRef, type ReactNode } from "react";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { useRef, type ReactNode } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { duration, ease, media, scrub } from "@/lib/motion";
 
 /** Counts up when seen. The final number is in the HTML for search engines. */
 export function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const reduced = useReducedMotion();
   const final = `${value.toLocaleString("en-US")}+`;
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!inView || reduced || !node) return;
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease,
-      onUpdate: (n) => {
-        node.textContent = `${Math.round(n).toLocaleString("en-US")}+`;
-      },
+  useGSAP(() => {
+    const node = ref.current!;
+    gsap.matchMedia().add(media.motion, () => {
+      const count = { n: 0 };
+      gsap.to(count, {
+        n: value,
+        duration: duration.count,
+        scrollTrigger: { trigger: node, start: "top 90%", once: true },
+        onUpdate: () => {
+          node.textContent = `${Math.round(count.n).toLocaleString("en-US")}+`;
+        },
+      });
+      return () => {
+        node.textContent = final;
+      };
     });
-    return () => {
-      controls.stop();
-      node.textContent = final;
-    };
-  }, [inView, reduced, value, final]);
+  }, { dependencies: [value, final], revertOnUpdate: true });
 
   return (
     <span>
@@ -40,12 +38,22 @@ export function CountUp({ value }: { value: number }) {
 /** Vertical line that draws itself as the visitor scrolls the list. */
 export function DrawnList({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
+  const line = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    gsap.matchMedia().add(media.motion, () => {
+      gsap.from(line.current, {
+        scaleY: 0,
+        ease: ease.scroll,
+        scrollTrigger: { trigger: ref.current, start: "top 75%", end: "bottom 60%", scrub: scrub.soft },
+      });
+    });
+  });
+
   return (
     <div ref={ref} className="relative pl-8 sm:pl-10">
       <div className="absolute inset-y-2 left-0 w-px bg-line" />
-      <m.div className="absolute inset-y-2 left-0 w-px origin-top bg-mark" style={{ scaleY }} />
+      <div ref={line} className="absolute inset-y-2 left-0 w-px origin-top bg-mark" />
       {children}
     </div>
   );
@@ -53,7 +61,15 @@ export function DrawnList({ children }: { children: ReactNode }) {
 
 /** Thin reading-progress line at the top of the page. */
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-  return <m.div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-mark" style={{ scaleX }} />;
+  const ref = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    gsap.fromTo(ref.current, { scaleX: 0 }, {
+      scaleX: 1,
+      ease: ease.scroll,
+      scrollTrigger: { start: 0, end: "max", scrub: scrub.tight },
+    });
+  });
+
+  return <div ref={ref} aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-mark" style={{ transform: "scaleX(0)" }} />;
 }

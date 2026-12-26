@@ -107,12 +107,9 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Entrance animations. Only opacity and transform, so they stay smooth on phones. */
-.reveal {
-  opacity: 0;
-  transform: translateY(2rem);
-  transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth);
-}
-.reveal[data-seen] { opacity: 1; transform: none; }
+.reveal { transition: opacity 0.9s var(--ease-smooth), transform 0.9s var(--ease-smooth); }
+/* Hidden only while JavaScript is running and motion is allowed (see motionGate). */
+html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2rem); }
 .enter { animation: enter 0.9s var(--ease-smooth) backwards; }
 .rise { animation: rise 1s var(--ease-smooth) backwards; }
 .photo-in { animation: photo-in 1.3s var(--ease-smooth) 0.2s backwards; }
@@ -167,5 +164,5 @@ dialog[open] { animation: pop 0.35s var(--ease-smooth); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-  .reveal { opacity: 1; transform: none; }
+  html[data-motion] .reveal:not([data-seen]) { opacity: 1; transform: none; }
 }
