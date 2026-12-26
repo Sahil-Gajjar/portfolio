@@ -12,14 +12,15 @@ export function About() {
 
   useScene(ref, {
     motion: () => {
-      // The portrait is wiped in from left to right, once.
-      gsap.fromTo("[data-wipe]", { clipPath: "inset(0% 100% 0% 0%)" }, {
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: duration.slow,
-        ease: ease.move,
-        clearProps: "clipPath",
-        scrollTrigger: { trigger: "[data-wipe]", start: "top 70%", once: true },
-      });
+      // The portrait is wiped in from left to right, once, as it comes into view. Its glow follows it.
+      gsap.timeline({ scrollTrigger: { trigger: "[data-wipe]", start: "top bottom", once: true } })
+        .fromTo("[data-wipe]", { clipPath: "inset(0% 100% 0% 0%)" }, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: duration.slow,
+          ease: ease.move,
+          clearProps: "clipPath",
+        })
+        .fromTo(".backlight", { "--glow": 0 }, { "--glow": 1, duration: duration.base, clearProps: "--glow", immediateRender: true }, 0.4);
     },
   });
 

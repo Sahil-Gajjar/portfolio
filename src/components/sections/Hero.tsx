@@ -50,7 +50,7 @@ export function Hero() {
   }, { scope: ref });
 
   return (
-    <section ref={ref} className="relative isolate overflow-clip pt-20 md:pt-24 lg:flex lg:h-[clamp(35rem,calc(100svh-6rem),64rem)] lg:flex-col lg:pt-20">
+    <section ref={ref} className="relative isolate overflow-clip pt-20 md:pt-24 lg:flex lg:h-[clamp(35rem,min(100svh-6rem,50.5vw+5rem),64rem)] lg:flex-col lg:pt-20">
       <h1 className="relative z-10 font-bold">
         <span className="sr-only">{site.name}</span>
         <span
@@ -68,7 +68,8 @@ export function Hero() {
         </span>
       </h1>
 
-      {/* On phones and tablets the portrait stands on a line under the name. On desktop it stands in the gap between the two words. */}
+      {/* On phones and tablets the portrait stands on a line under the name. On desktop it stands in the gap between the two words,
+          and the section is never taller than the portrait can fill. */}
       <div className="relative z-20 -mt-[7vw] flex justify-center overflow-clip border-b border-line md:-mt-[8vw] lg:absolute lg:bottom-0 lg:left-[46%] lg:mt-0 lg:block lg:h-[min(87%,46vw)] lg:-translate-x-1/2 lg:overflow-visible lg:border-0">
         <div data-portrait className="h-[18rem] md:h-[27rem] lg:h-full">
           <Image

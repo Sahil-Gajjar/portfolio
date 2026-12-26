@@ -35,7 +35,6 @@ function Card({ project, children }: { project: Project; children: ReactNode }) 
         </p>
       </div>
       {children}
-      <div data-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-bg opacity-0" />
     </article>
   );
 }
@@ -51,8 +50,8 @@ export function ProjectStack() {
       const cards = gsap.utils.toArray<HTMLElement>(".stack-card", root);
       cards.slice(1).forEach((next, i) => {
         const scrollTrigger = { trigger: next, start: "top bottom", end: "top 88px", scrub: true };
-        gsap.to(cards[i].querySelector("[data-panel]"), { scale: 0.93, ease: ease.scroll, scrollTrigger });
-        gsap.to(cards[i].querySelector("[data-shade]"), { opacity: 0.45, ease: ease.scroll, scrollTrigger });
+        // Fading into the dark page dims the whole card evenly. A dark layer on top left a light line at the edge.
+        gsap.to(cards[i].querySelector("[data-panel]"), { scale: 0.93, opacity: 0.55, ease: ease.scroll, scrollTrigger });
       });
     },
   });

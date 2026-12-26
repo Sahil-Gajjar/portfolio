@@ -183,6 +183,7 @@ html.lenis, html.lenis body { height: auto; }
   content: "";
   position: absolute;
   inset: -12% -22% 0;
+  opacity: var(--glow, 1);
   background: radial-gradient(closest-side, color-mix(in srgb, var(--color-sand) 42%, transparent), color-mix(in srgb, var(--color-sand) 16%, transparent) 55%, transparent);
 }
 /* A project title moving between its card and its page */
