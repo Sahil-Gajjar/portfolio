@@ -1,35 +1,35 @@
-import { Reveal } from "@/components/Reveal";
 import { education, learning } from "@/data/site";
 
+/** Kept still on purpose: a quiet stop between Achievements and the closing section. */
 export function Education() {
   return (
-    <section id="education" className="section border-t border-line">
-      <div className="wrap grid items-start gap-14 md:grid-cols-[1.3fr_1fr] lg:gap-24">
+    <section id="education" className="bg-surface py-16 lg:py-20">
+      <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
-          <Reveal><h2 className="heading">Education</h2></Reveal>
-          <ol className="mt-8">
-            {education.map((item, i) => (
-              <li key={item.title}>
-                <Reveal delay={i * 0.08} className="border-t border-line py-5">
-                  <p className="text-accent">{item.period}</p>
-                  <h3 className="mt-1 text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-muted">{item.text}</p>
-                </Reveal>
+          <h2 className="text-3xl font-semibold">Education</h2>
+          <ol className="mt-6 grid gap-5">
+            {education.map((item) => (
+              <li key={item.title} className="grid gap-x-6 sm:grid-cols-[7.5rem_1fr]">
+                <p className="text-accent">{item.period}</p>
+                <div>
+                  <h3 className="text-lg font-semibold leading-snug">{item.title}</h3>
+                  <p className="text-muted">{item.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
-        <Reveal delay={0.1} className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold lg:text-3xl">Currently learning</h2>
+        <div>
+          <h2 className="text-3xl font-semibold">Currently learning</h2>
           <dl className="mt-6 grid gap-5">
             {learning.map((item) => (
               <div key={item.title}>
-                <dt className="font-display text-xl font-semibold text-accent">{item.title}</dt>
-                <dd className="mt-1 text-muted">{item.text}</dd>
+                <dt className="font-display text-lg font-semibold leading-snug">{item.title}</dt>
+                <dd className="text-muted">{item.text}</dd>
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

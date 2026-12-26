@@ -162,6 +162,25 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
 .credo-lane[data-step="2"] li:nth-child(-n + 3) .credo-dot,
 .credo-lane[data-step="3"] .credo-dot { background: var(--color-sand); }
 
+/* The line under the section being read */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.25rem;
+  height: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-smooth);
+}
+.nav-link[aria-current]::after { transform: none; }
+
+/* Experience: the role the line has reached */
+.timeline-dot, .timeline-name { transition: background-color 0.4s, box-shadow 0.4s, color 0.4s; }
+.timeline[data-live] [data-role]:not([data-active]) .timeline-dot { background: var(--c-bg); }
+.timeline[data-live] [data-role]:not([data-active]) .timeline-name { color: var(--c-muted); }
+.timeline[data-live] [data-active] .timeline-dot { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-mark) 25%, transparent); }
+
 /* Soft light behind cut-out photos, so dark hair and clothes stay visible */
 .backlight { position: relative; }
 .backlight::before {
@@ -193,8 +212,8 @@ html[data-motion] .reveal:not([data-seen]) { opacity: 0; transform: translateY(2
 @keyframes travel-x { 0% { left: 0; opacity: 0 } 20%, 80% { opacity: 1 } 100% { left: calc(100% - 7px); opacity: 0 } }
 
 dialog::backdrop { background: rgb(0 0 0 / 0.8); }
-dialog[open] { animation: pop 0.35s var(--ease-smooth); }
-@keyframes pop { from { opacity: 0; transform: scale(0.96) } }
+dialog[open]::backdrop { animation: pop 0.35s ease-out; }
+@keyframes pop { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
